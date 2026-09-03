@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARQFIN — Financial Readiness Assessment</title>
+<style>
+:root{--bg:#071018;--panel:#0d1923;--line:#263746;--text:#f5f8fb;--muted:#9eacb8;--accent:#55d6c2;--accent2:#6ca8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#123044 0,#071018 38%,#050a0f 100%);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{max-width:960px;margin:auto;padding:24px}.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0 30px}.brand{font-weight:800;letter-spacing:.18em;font-size:18px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--muted);font-size:13px}
+.hero{padding:55px 0 35px;max-width:780px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(42px,8vw,76px);line-height:.98;margin:14px 0 22px;letter-spacing:-.05em}.hero p{font-size:20px;color:var(--muted);max-width:680px}.btn{border:0;background:var(--accent);color:#04100f;font-weight:800;border-radius:12px;padding:15px 21px;font-size:16px;cursor:pointer}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+.card{background:rgba(13,25,35,.88);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 20px 70px rgba(0,0,0,.28)}.hidden{display:none}.progress{height:5px;background:#1a2833;border-radius:9px;margin:0 0 25px}.bar{height:100%;background:var(--accent);border-radius:9px;width:0}.qnum{color:var(--muted);font-size:13px}.question{font-size:28px;line-height:1.15;margin:8px 0 22px}.options{display:grid;gap:10px}.opt{width:100%;text-align:left;padding:16px;border-radius:12px;background:#0a141d;border:1px solid var(--line);color:var(--text);cursor:pointer}.opt:hover,.opt.selected{border-color:var(--accent);background:#10242a}.score{font-size:76px;font-weight:850;letter-spacing:-.06em;color:var(--accent);line-height:1}.stage{font-size:25px;font-weight:750;margin:4px 0 18px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.mini{padding:16px;border:1px solid var(--line);border-radius:14px;background:#09131c}.mini b{display:block;font-size:14px}.mini span{color:var(--muted);font-size:13px}.road{border-left:2px solid var(--accent);padding-left:18px;margin:22px 0}.road h3{margin:0}.road p{color:var(--muted)}footer{padding:40px 0 20px;color:#71808c;font-size:12px}
+@media(max-width:700px){.wrap{padding:18px}.grid{grid-template-columns:1fr}.hero{padding-top:30px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav"><div class="brand">ARQFIN</div><div class="pill">FINANCIAL READINESS</div></nav>
+
+<section id="home" class="hero">
+<div class="eyebrow">Executive financial assessment</div>
+<h1>Know where your business stands.</h1>
+<p>ARQFIN turns a focused financial assessment into a clear readiness score, maturity stage, opportunity map, and practical next-step roadmap.</p>
+<button class="btn" onclick="start()">Start Assessment</button>
+</section>
+
+<section id="assessment" class="card hidden">
+<div class="progress"><div id="bar" class="bar"></div></div>
+<div class="qnum" id="qnum"></div>
+<div class="question" id="question"></div>
+<div class="options" id="options"></div>
+<div style="margin-top:22px"><button id="next" class="btn" disabled onclick="next()">Continue</button></div>
+</section>
+
+<section id="result" class="card hidden">
+<div class="eyebrow">Your ARQFIN result</div>
+<div class="score" id="score"></div>
+<div class="stage" id="stage"></div>
+<p id="summary" style="color:var(--muted);font-size:18px"></p>
+<div class="grid">
+<div class="mini"><b>Strongest area</b><span id="strong"></span></div>
+<div class="mini"><b>Priority area</b><span id="priority"></span></div>
+<div class="mini"><b>Readiness</b><span id="readiness"></span></div>
+</div>
+<div class="eyebrow">Opportunity map</div>
+<div id="map" class="road"></div>
+<div class="eyebrow">90-day roadmap</div>
+<div class="road"><h3>Days 1–30</h3><p>Establish reliable reporting, cash visibility, core KPIs, and a single source of financial truth.</p></div>
+<div class="road"><h3>Days 31–60</h3><p>Attack the highest-value opportunity: cash conversion, margin, cost structure, forecasting, or controls.</p></div>
+<div class="road"><h3>Days 61–90</h3><p>Build the operating rhythm that turns financial information into recurring executive decisions.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:25px">
+<button class="btn" onclick="location.reload()">Run Again</button>
+<button class="btn secondary" onclick="window.print()">Print Report</button>
+</div>
+</section>
+<footer>ARQFIN • Financial readiness intelligence • Assessment results are directional and should be reviewed with qualified financial professionals.</footer>
+</div>
+
+<script>
+const qs=[
+["Cash visibility","How confident are you in your current cash position and 13-week cash forecast?",["We have a reliable forecast updated regularly","We forecast, but it is inconsistent","We mostly look at current bank balances","We do not have a formal cash forecast"]],
+["Profitability","How clearly can leadership see profitability by customer, product, or service?",["Very clearly, with current reporting","Mostly clearly, with some gaps","Only at a high level","We cannot reliably see it"]],
+["Forecasting","How often is your financial forecast updated and used for decisions?",["Monthly or more, with accountability","Quarterly, with some follow-through","Occasionally when needed","We primarily use historical financials"]],
+["KPIs","How strong is your executive KPI reporting?",["Decision-ready dashboards with trends","Regular reports with some manual work","Basic financial statements","Limited or inconsistent KPIs"]],
+["Processes","How scalable are your accounting and finance processes?",["Documented, automated, and controlled","Mostly standardized with manual steps","Heavily dependent on people","Reactive and fragmented"]],
+["Controls","How confident are you in financial controls and reporting accuracy?",["Strong controls and clear ownership","Generally strong with some gaps","Several recurring issues","Material uncertainty or weak controls"]],
+["Strategy","How directly does finance influence growth, investment, and strategic decisions?",["Finance is a strategic partner","Finance participates in major decisions","Finance is mostly reporting-focused","Finance is primarily transactional"]],
+["Planning","How prepared is the business for its next major transition?",["Highly prepared with scenarios and milestones","Planning exists but needs refinement","Planning is informal","We are reacting as changes happen"]]
+];
+let i=0,answers=[];
+function start(){home.classList.add("hidden");assessment.classList.remove("hidden");render()}
+function render(){qnum.textContent=`QUESTION ${i+1} OF ${qs.length}`;question.textContent=qs[i][1];options.innerHTML=qs[i][2].map((x,n)=>`<button class="opt" onclick="choose(${n},this)">${x}</button>`).join("");next.disabled=true;bar.style.width=`${i/qs.length*100}%`}
+function choose(n,el){answers[i]=n;document.querySelectorAll(".opt").forEach(x=>x.classList.remove("selected"));el.classList.add("selected");next.disabled=false}
+function next(){if(i<qs.length-1){i++;render()}else{showResult()}}
+function showResult(){
+assessment.classList.add("hidden");result.classList.remove("hidden");
+const total=answers.reduce((a,b)=>a+(3-b),0); const pct=Math.round(total/(qs.length*3)*100);
+let st=pct>=80?"Strategic Ready":pct>=60?"Scaling Foundation":pct>=40?"Developing":"Rebuild & Stabilize";
+score.textContent=pct;stage.textContent=st+" • Maturity Stage";
+readiness.textContent=pct>=70?"Strong":"Needs focus";
+const names=qs.map(q=>q[0]), vals=answers.map(a=>3-a);
+let strong=names[vals.indexOf(Math.max(...vals))], priority=names[vals.indexOf(Math.min(...vals))];
+document.getElementById("strong").textContent=strong;document.getElementById("priority").textContent=priority;
+summary.textContent=pct>=80?"Your finance function appears positioned to support strategic growth. The next opportunity is increasing speed, predictability, and decision quality.":pct>=60?"You have a workable financial foundation, but several gaps may limit visibility and scalability.":"The assessment points to foundational gaps that can make growth harder to predict and manage.";
+map.innerHTML=`<h3>Primary opportunity: ${priority}</h3><p>Prioritize this area first. Strengthening ${priority.toLowerCase()} should improve management visibility and create a stronger platform for the next stage of growth.</p>`;
+bar.style.width="100%";
+}
+</script>
+</body>
+</html>

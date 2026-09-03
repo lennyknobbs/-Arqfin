@@ -2,89 +2,242 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ARQFIN — Financial Readiness Assessment</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07131d">
+<title>ARQFIN — Financial Readiness Intelligence</title>
 <style>
-:root{--bg:#071018;--panel:#0d1923;--line:#263746;--text:#f5f8fb;--muted:#9eacb8;--accent:#55d6c2;--accent2:#6ca8ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#123044 0,#071018 38%,#050a0f 100%);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
-.wrap{max-width:960px;margin:auto;padding:24px}.nav{display:flex;justify-content:space-between;align-items:center;padding:12px 0 30px}.brand{font-weight:800;letter-spacing:.18em;font-size:18px}.pill{border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--muted);font-size:13px}
-.hero{padding:55px 0 35px;max-width:780px}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}.hero h1{font-size:clamp(42px,8vw,76px);line-height:.98;margin:14px 0 22px;letter-spacing:-.05em}.hero p{font-size:20px;color:var(--muted);max-width:680px}.btn{border:0;background:var(--accent);color:#04100f;font-weight:800;border-radius:12px;padding:15px 21px;font-size:16px;cursor:pointer}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
-.card{background:rgba(13,25,35,.88);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 20px 70px rgba(0,0,0,.28)}.hidden{display:none}.progress{height:5px;background:#1a2833;border-radius:9px;margin:0 0 25px}.bar{height:100%;background:var(--accent);border-radius:9px;width:0}.qnum{color:var(--muted);font-size:13px}.question{font-size:28px;line-height:1.15;margin:8px 0 22px}.options{display:grid;gap:10px}.opt{width:100%;text-align:left;padding:16px;border-radius:12px;background:#0a141d;border:1px solid var(--line);color:var(--text);cursor:pointer}.opt:hover,.opt.selected{border-color:var(--accent);background:#10242a}.score{font-size:76px;font-weight:850;letter-spacing:-.06em;color:var(--accent);line-height:1}.stage{font-size:25px;font-weight:750;margin:4px 0 18px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.mini{padding:16px;border:1px solid var(--line);border-radius:14px;background:#09131c}.mini b{display:block;font-size:14px}.mini span{color:var(--muted);font-size:13px}.road{border-left:2px solid var(--accent);padding-left:18px;margin:22px 0}.road h3{margin:0}.road p{color:var(--muted)}footer{padding:40px 0 20px;color:#71808c;font-size:12px}
-@media(max-width:700px){.wrap{padding:18px}.grid{grid-template-columns:1fr}.hero{padding-top:30px}.card{padding:20px}}
+:root{
+  --bg:#06111a;--panel:#0b1a25;--panel2:#102432;--line:#244052;
+  --text:#f4f7f8;--muted:#9aacb8;--accent:#5ee1cf;--accent2:#9af0e3;
+  --danger:#ff9b9b;--shadow:0 24px 70px rgba(0,0,0,.32);--r:22px
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:
+radial-gradient(circle at 85% 0%,#103248 0,transparent 34rem),linear-gradient(160deg,#07131d,#031018 70%);
+color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:1100px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:20;background:rgba(6,17,26,.82);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:.38em;font-size:20px}
+.navlinks{display:flex;gap:8px}.navlinks button,.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:10px 15px}
+main{padding-bottom:80px}.hero{padding:76px 0 48px;display:grid;grid-template-columns:1.2fr .8fr;gap:38px;align-items:center}
+.kicker{color:var(--accent);letter-spacing:.2em;text-transform:uppercase;font-weight:700;font-size:13px}
+h1{font-size:clamp(46px,7vw,78px);line-height:.98;margin:14px 0 22px;letter-spacing:-.045em}
+h2{font-size:32px;margin:0 0 12px;letter-spacing:-.02em}h3{margin:0 0 8px}
+.lead{font-size:20px;line-height:1.65;color:#b6c4cc;max-width:690px}.muted{color:var(--muted)}
+.btn{border:0;border-radius:16px;padding:15px 21px;background:var(--accent);color:#03201d;font-weight:800;box-shadow:0 12px 30px rgba(94,225,207,.14)}
+.btn.secondary{background:#102632;color:var(--text);border:1px solid var(--line);box-shadow:none}.btn.small{padding:11px 15px;border-radius:12px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.scorecard{background:linear-gradient(145deg,rgba(18,42,55,.9),rgba(8,23,33,.92));border:1px solid var(--line);border-radius:30px;padding:28px;box-shadow:var(--shadow)}
+.ring{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;margin:auto;background:conic-gradient(var(--accent) 0deg,var(--accent) 0deg,#18303e 0deg);position:relative}
+.ring:after{content:"";position:absolute;inset:13px;border-radius:50%;background:#091923}.ring strong{position:relative;z-index:1;font-size:46px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.cards{padding:30px 0}.card{background:rgba(10,27,38,.8);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.section{padding:45px 0}.feature{min-height:145px}.feature b{display:block;color:var(--accent);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.hidden{display:none!important}.app{padding-top:28px}.topline{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:18px}
+.progress{height:8px;background:#18303e;border-radius:99px;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);width:0;transition:.3s}
+.question{max-width:850px;margin:35px auto}.question h2{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:14px 0 24px}
+.answers{display:grid;gap:12px}.answer{width:100%;text-align:left;background:#0b1b27;border:1px solid #294554;color:var(--text);padding:19px;border-radius:17px}.answer.selected{border-color:var(--accent);background:#102a31;box-shadow:0 0 0 1px var(--accent) inset}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.results{padding:45px 0}.resulthead{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:center}.bigscore{text-align:center}
+.bigscore .ring{width:220px;height:220px}.stat{font-size:28px;font-weight:800}.bar{height:10px;background:#17303e;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.list{display:grid;gap:12px}.opp{display:grid;grid-template-columns:1fr 100px;gap:15px;align-items:center}
+.tag{display:inline-block;border:1px solid #315363;border-radius:999px;padding:7px 11px;color:var(--accent);font-size:12px;font-weight:700}
+.unlock{margin-top:24px;background:linear-gradient(145deg,#102a36,#0a1a24);border:1px solid #2d5663;border-radius:24px;padding:24px}
+.field{display:grid;gap:7px;margin:12px 0}.field label{color:#a9bac3;font-size:13px}.field input,.field textarea,.field select{width:100%;background:#071722;border:1px solid #2b4756;color:var(--text);padding:14px;border-radius:13px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--accent)}
+.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.phase{border-top:3px solid var(--accent)}
+footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0;color:#7f929d;font-size:13px;line-height:1.6}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#122a35;border:1px solid #3c6875;padding:13px 18px;border-radius:999px;z-index:50;box-shadow:var(--shadow)}
+@media(max-width:800px){.hero,.resulthead{grid-template-columns:1fr}.grid,.roadmap{grid-template-columns:1fr}.navlinks button{display:none}.hero{padding-top:48px}.scorecard{max-width:520px}.wrap{padding:0 17px}}
 </style>
 </head>
 <body>
+<header><div class="wrap nav">
+  <div class="brand">ARQFIN</div>
+  <div class="navlinks">
+    <button onclick="showHome()">Overview</button>
+    <button onclick="startAssessment()">Assessment</button>
+    <button onclick="showAdmin()">Admin</button>
+  </div>
+</div></header>
+
+<main>
+<section id="home" class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">Financial readiness intelligence</div>
+      <h1>Know where your business stands.</h1>
+      <p class="lead">ARQFIN turns a focused financial assessment into a readiness score, maturity stage, opportunity map, and practical 30/60/90-day roadmap.</p>
+      <div class="hero-actions">
+        <button class="btn" onclick="startAssessment()">Start Assessment</button>
+        <button class="btn secondary" onclick="document.getElementById('how').scrollIntoView()">See how it works</button>
+      </div>
+    </div>
+    <div class="scorecard">
+      <span class="tag">EXECUTIVE VIEW</span>
+      <h3 style="margin-top:18px">From financial noise to a clear next move.</h3>
+      <p class="muted">Assess visibility, profitability, forecasting, controls, planning, strategy and operating discipline.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px">
+        <div class="card"><strong>8</strong><br><span class="muted">Core dimensions</span></div>
+        <div class="card"><strong>30/60/90</strong><br><span class="muted">Roadmap</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="section wrap">
+  <div class="kicker">The ARQFIN experience</div><h2>More than a quiz.</h2>
+  <p class="lead">The assessment is the front door. The value is the decision intelligence that follows it.</p>
+  <div class="grid cards">
+    <div class="card feature"><b>01 · Assess</b><h3>Financial readiness</h3><p class="muted">Eight executive-level questions identify strengths, gaps and operational friction.</p></div>
+    <div class="card feature"><b>02 · Diagnose</b><h3>Opportunity map</h3><p class="muted">See the areas creating the greatest risk or the strongest opportunity for improvement.</p></div>
+    <div class="card feature"><b>03 · Act</b><h3>90-day roadmap</h3><p class="muted">Turn the diagnosis into prioritized actions for the next 30, 60 and 90 days.</p></div>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="grid">
+    <div class="card"><h3>Readiness Score</h3><p class="muted">A directional executive score built from the assessment.</p></div>
+    <div class="card"><h3>Maturity Stage</h3><p class="muted">Understand whether the organization is stabilizing, developing, scaling or strategically ready.</p></div>
+    <div class="card"><h3>Executive Briefing</h3><p class="muted">Request a deeper conversation after reviewing your assessment.</p></div>
+  </div>
+</section>
+</main>
+
+<section id="assessment" class="hidden app">
 <div class="wrap">
-<nav class="nav"><div class="brand">ARQFIN</div><div class="pill">FINANCIAL READINESS</div></nav>
-
-<section id="home" class="hero">
-<div class="eyebrow">Executive financial assessment</div>
-<h1>Know where your business stands.</h1>
-<p>ARQFIN turns a focused financial assessment into a clear readiness score, maturity stage, opportunity map, and practical next-step roadmap.</p>
-<button class="btn" onclick="start()">Start Assessment</button>
-</section>
-
-<section id="assessment" class="card hidden">
-<div class="progress"><div id="bar" class="bar"></div></div>
-<div class="qnum" id="qnum"></div>
-<div class="question" id="question"></div>
-<div class="options" id="options"></div>
-<div style="margin-top:22px"><button id="next" class="btn" disabled onclick="next()">Continue</button></div>
-</section>
-
-<section id="result" class="card hidden">
-<div class="eyebrow">Your ARQFIN result</div>
-<div class="score" id="score"></div>
-<div class="stage" id="stage"></div>
-<p id="summary" style="color:var(--muted);font-size:18px"></p>
-<div class="grid">
-<div class="mini"><b>Strongest area</b><span id="strong"></span></div>
-<div class="mini"><b>Priority area</b><span id="priority"></span></div>
-<div class="mini"><b>Readiness</b><span id="readiness"></span></div>
-</div>
-<div class="eyebrow">Opportunity map</div>
-<div id="map" class="road"></div>
-<div class="eyebrow">90-day roadmap</div>
-<div class="road"><h3>Days 1–30</h3><p>Establish reliable reporting, cash visibility, core KPIs, and a single source of financial truth.</p></div>
-<div class="road"><h3>Days 31–60</h3><p>Attack the highest-value opportunity: cash conversion, margin, cost structure, forecasting, or controls.</p></div>
-<div class="road"><h3>Days 61–90</h3><p>Build the operating rhythm that turns financial information into recurring executive decisions.</p></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:25px">
-<button class="btn" onclick="location.reload()">Run Again</button>
-<button class="btn secondary" onclick="window.print()">Print Report</button>
+  <div class="topline"><span class="tag" id="qLabel">QUESTION 1 OF 8</span><button class="ghost" onclick="showHome()">Exit</button></div>
+  <div class="progress"><span id="progress"></span></div>
+  <div class="question">
+    <div class="kicker" id="dimension">Cash Visibility</div>
+    <h2 id="qText"></h2>
+    <div class="answers" id="answers"></div>
+    <div class="actions"><button class="btn secondary" id="backBtn" onclick="prevQ()">Back</button><button class="btn" id="nextBtn" onclick="nextQ()">Continue</button></div>
+  </div>
 </div>
 </section>
-<footer>ARQFIN • Financial readiness intelligence • Assessment results are directional and should be reviewed with qualified financial professionals.</footer>
-</div>
+
+<section id="results" class="hidden results wrap">
+  <div class="kicker">Assessment complete</div>
+  <div class="resulthead">
+    <div class="bigscore"><div id="ring" class="ring"><strong id="score">0</strong></div><p class="muted">Readiness score</p></div>
+    <div><span class="tag" id="stage"></span><h2 id="resultTitle" style="margin-top:16px"></h2><p class="lead" id="resultCopy"></p><div id="summaryStats"></div></div>
+  </div>
+
+  <div class="section">
+    <div class="kicker">Opportunity map</div><h2>Where to focus first.</h2>
+    <div class="card list" id="opportunities"></div>
+  </div>
+
+  <div class="section">
+    <div class="kicker">Personalized roadmap</div><h2>Your first 90 days.</h2>
+    <div class="roadmap" id="roadmap"></div>
+  </div>
+
+  <div id="unlockBox" class="unlock">
+    <div class="kicker">Unlock your executive report</div>
+    <h2>Get the full ARQFIN assessment.</h2>
+    <p class="muted">Enter your business email to reveal the detailed diagnosis, priority actions and executive briefing request.</p>
+    <div class="field"><label>Business email</label><input id="email" type="email" placeholder="you@company.com"></div>
+    <button class="btn" onclick="unlockReport()">Unlock Full Report</button>
+    <p id="emailMsg" class="muted" style="margin-bottom:0"></p>
+  </div>
+
+  <div id="fullReport" class="hidden section">
+    <div class="kicker">Executive report</div>
+    <h2 id="reportHeadline"></h2>
+    <div class="grid">
+      <div class="card"><h3>Strongest dimension</h3><p id="strongest"></p></div>
+      <div class="card"><h3>Priority dimension</h3><p id="priority"></p></div>
+      <div class="card"><h3>Readiness</h3><p id="reportScore"></p></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h3>Executive briefing request</h3><p class="muted">Want to walk through the assessment with an ARQFIN advisor?</p>
+      <div class="field"><label>Name</label><input id="briefName" placeholder="Your name"></div>
+      <div class="field"><label>Company</label><input id="briefCompany" placeholder="Company name"></div>
+      <div class="field"><label>What would you like to address?</label><textarea id="briefNote" rows="4" placeholder="Tell us what matters most right now."></textarea></div>
+      <button class="btn" onclick="requestBriefing()">Request Executive Briefing</button>
+    </div>
+    <div class="hero-actions"><button class="btn secondary" onclick="window.print()">Print / Save Report</button><button class="btn secondary" onclick="startAssessment()">Run Again</button></div>
+  </div>
+</section>
+
+<section id="admin" class="hidden section wrap">
+  <div class="kicker">ARQFIN workspace</div><h2>Admin dashboard</h2>
+  <p class="muted">Local prototype dashboard for captured assessment activity. Production will connect this to a secure database and CRM.</p>
+  <div class="grid" id="adminStats"></div>
+  <div class="card" style="margin-top:16px"><h3>Recent activity</h3><div id="adminRows" class="list"></div></div>
+  <div class="hero-actions"><button class="btn secondary" onclick="clearAdmin()">Clear local demo data</button><button class="btn" onclick="showHome()">Back to app</button></div>
+</section>
+
+<footer><div class="wrap">ARQFIN · Financial readiness intelligence · Assessment results are directional and should be reviewed with qualified financial professionals.</div></footer>
+
+<div id="toast" class="toast hidden"></div>
 
 <script>
 const qs=[
-["Cash visibility","How confident are you in your current cash position and 13-week cash forecast?",["We have a reliable forecast updated regularly","We forecast, but it is inconsistent","We mostly look at current bank balances","We do not have a formal cash forecast"]],
-["Profitability","How clearly can leadership see profitability by customer, product, or service?",["Very clearly, with current reporting","Mostly clearly, with some gaps","Only at a high level","We cannot reliably see it"]],
-["Forecasting","How often is your financial forecast updated and used for decisions?",["Monthly or more, with accountability","Quarterly, with some follow-through","Occasionally when needed","We primarily use historical financials"]],
-["KPIs","How strong is your executive KPI reporting?",["Decision-ready dashboards with trends","Regular reports with some manual work","Basic financial statements","Limited or inconsistent KPIs"]],
-["Processes","How scalable are your accounting and finance processes?",["Documented, automated, and controlled","Mostly standardized with manual steps","Heavily dependent on people","Reactive and fragmented"]],
-["Controls","How confident are you in financial controls and reporting accuracy?",["Strong controls and clear ownership","Generally strong with some gaps","Several recurring issues","Material uncertainty or weak controls"]],
-["Strategy","How directly does finance influence growth, investment, and strategic decisions?",["Finance is a strategic partner","Finance participates in major decisions","Finance is mostly reporting-focused","Finance is primarily transactional"]],
-["Planning","How prepared is the business for its next major transition?",["Highly prepared with scenarios and milestones","Planning exists but needs refinement","Planning is informal","We are reacting as changes happen"]]
+{d:"Cash Visibility",q:"How confident are you in your current cash position and 13-week cash forecast?",a:["We have a reliable forecast updated regularly","We forecast, but it is inconsistent","We mostly look at current bank balances","We do not have a formal cash forecast"]},
+{d:"Profitability",q:"How clearly can leadership see profitability by customer, product, service or business line?",a:["We have reliable profitability reporting","We can see it, but reporting is delayed or incomplete","We use broad margins and management estimates","We do not have a dependable view of profitability"]},
+{d:"Forecasting",q:"How confident are you in the accuracy and usefulness of your financial forecast?",a:["Forecasts are driver-based and updated routinely","Forecasts exist but require significant manual work","We mainly budget annually and compare afterward","We have little or no forward-looking financial model"]},
+{d:"KPIs",q:"How effectively do financial and operating KPIs drive management decisions?",a:["A focused KPI set is reviewed consistently","KPIs exist but are not consistently acted on","We track many numbers without a clear hierarchy","We mostly operate from intuition and historical results"]},
+{d:"Processes",q:"How standardized are the financial processes that support reporting and decision-making?",a:["Core processes are documented and repeatable","Processes work but depend on key people","Processes are mostly manual and inconsistent","There is little standardization"]},
+{d:"Controls",q:"How strong are your financial controls, accountability and close discipline?",a:["Controls and close responsibilities are clear","Controls exist but have gaps","Controls depend heavily on individuals","We frequently discover issues after the fact"]},
+{d:"Strategy",q:"How tightly are financial decisions connected to the company's strategic priorities?",a:["Finance and strategy are tightly integrated","The connection exists but is inconsistent","Strategy and financial planning are often separate","Financial decisions are mostly reactive"]},
+{d:"Planning",q:"How prepared is the business to model scenarios and make decisions before conditions change?",a:["We regularly model scenarios and trigger actions","We model major events when needed","Scenario planning is occasional","We usually react after conditions change"]}
 ];
-let i=0,answers=[];
-function start(){home.classList.add("hidden");assessment.classList.remove("hidden");render()}
-function render(){qnum.textContent=`QUESTION ${i+1} OF ${qs.length}`;question.textContent=qs[i][1];options.innerHTML=qs[i][2].map((x,n)=>`<button class="opt" onclick="choose(${n},this)">${x}</button>`).join("");next.disabled=true;bar.style.width=`${i/qs.length*100}%`}
-function choose(n,el){answers[i]=n;document.querySelectorAll(".opt").forEach(x=>x.classList.remove("selected"));el.classList.add("selected");next.disabled=false}
-function next(){if(i<qs.length-1){i++;render()}else{showResult()}}
-function showResult(){
-assessment.classList.add("hidden");result.classList.remove("hidden");
-const total=answers.reduce((a,b)=>a+(3-b),0); const pct=Math.round(total/(qs.length*3)*100);
-let st=pct>=80?"Strategic Ready":pct>=60?"Scaling Foundation":pct>=40?"Developing":"Rebuild & Stabilize";
-score.textContent=pct;stage.textContent=st+" • Maturity Stage";
-readiness.textContent=pct>=70?"Strong":"Needs focus";
-const names=qs.map(q=>q[0]), vals=answers.map(a=>3-a);
-let strong=names[vals.indexOf(Math.max(...vals))], priority=names[vals.indexOf(Math.min(...vals))];
-document.getElementById("strong").textContent=strong;document.getElementById("priority").textContent=priority;
-summary.textContent=pct>=80?"Your finance function appears positioned to support strategic growth. The next opportunity is increasing speed, predictability, and decision quality.":pct>=60?"You have a workable financial foundation, but several gaps may limit visibility and scalability.":"The assessment points to foundational gaps that can make growth harder to predict and manage.";
-map.innerHTML=`<h3>Primary opportunity: ${priority}</h3><p>Prioritize this area first. Strengthening ${priority.toLowerCase()} should improve management visibility and create a stronger platform for the next stage of growth.</p>`;
-bar.style.width="100%";
+let idx=0,answers=Array(qs.length).fill(null),result=null;
+const scoreMap=[4,3,2,1];
+function startAssessment(){document.getElementById("home").classList.add("hidden");document.getElementById("admin").classList.add("hidden");document.getElementById("results").classList.add("hidden");document.getElementById("assessment").classList.remove("hidden");idx=0;answers=Array(8).fill(null);renderQ();scrollTo(0,0)}
+function renderQ(){
+ const x=qs[idx];document.getElementById("qLabel").textContent=`QUESTION ${idx+1} OF ${qs.length}`;
+ document.getElementById("dimension").textContent=x.d;document.getElementById("qText").textContent=x.q;
+ document.getElementById("progress").style.width=((idx+1)/qs.length*100)+"%";
+ document.getElementById("answers").innerHTML=x.a.map((v,i)=>`<button class="answer ${answers[idx]===i?"selected":""}" onclick="choose(${i})">${v}</button>`).join("");
+ document.getElementById("backBtn").style.visibility=idx?"visible":"hidden";
+ document.getElementById("nextBtn").textContent=idx===qs.length-1?"See My Results":"Continue";
 }
+function choose(i){answers[idx]=i;renderQ()}
+function nextQ(){if(answers[idx]===null){toast("Choose an answer first.");return} if(idx<qs.length-1){idx++;renderQ();scrollTo(0,0)}else finish()}
+function prevQ(){if(idx){idx--;renderQ();scrollTo(0,0)}}
+function finish(){
+ result=answers.map((v,i)=>scoreMap[v]);const total=result.reduce((a,b)=>a+b,0),score=Math.round(total/32*100);
+ let stage=score>=82?"Strategic Ready":score>=62?"Scaling Foundation":score>=42?"Developing":"Rebuild & Stabilize";
+ let sorted=qs.map((x,i)=>({d:x.d,s:result[i]})).sort((a,b)=>b.s-a.s);
+ let strong=sorted[0], priority=sorted[sorted.length-1];
+ const copy={ "Strategic Ready":"Your financial operating model is positioned to support proactive growth and executive decision-making.","Scaling Foundation":"The foundation is in place, but a few high-impact gaps are limiting consistency and scale.","Developing":"The business has useful financial practices, but important decision-making systems need structure and discipline.","Rebuild & Stabilize":"The immediate opportunity is to establish dependable visibility, controls and forward-looking planning."}[stage];
+ document.getElementById("assessment").classList.add("hidden");document.getElementById("results").classList.remove("hidden");
+ document.getElementById("score").textContent=score;document.getElementById("stage").textContent=stage;document.getElementById("resultTitle").textContent=`Your business is at the ${stage} stage.`;document.getElementById("resultCopy").textContent=copy;
+ const deg=score*3.6;document.getElementById("ring").style.background=`conic-gradient(var(--accent) ${deg}deg,#18303e ${deg}deg)`;
+ document.getElementById("summaryStats").innerHTML=`<div class="card"><span class="muted">Strongest area</span><div class="stat">${strong.d}</div></div><div class="card" style="margin-top:10px"><span class="muted">Priority area</span><div class="stat">${priority.d}</div></div>`;
+ document.getElementById("opportunities").innerHTML=sorted.map((o,n)=>`<div class="opp"><div><strong>${n<3?"Priority · ":""}${o.d}</strong><div class="bar" style="margin-top:9px"><i style="width:${o.s/4*100}%"></i></div></div><span class="tag">${o.s}/4</span></div>`).join("");
+ const focus=priority.d;
+ document.getElementById("roadmap").innerHTML=[
+ ["30 Days","Stabilize visibility","Define the core management view, owners, cadence and immediate data gaps around "+focus+"."],
+ ["60 Days","Build the system","Standardize the process, reporting logic and accountability needed to make the improvement repeatable."],
+ ["90 Days","Activate decisions","Introduce forward-looking management routines, scenario thinking and executive review around the highest-value opportunities."]
+ ].map(p=>`<div class="card phase"><span class="tag">${p[0]}</span><h3 style="margin-top:14px">${p[1]}</h3><p class="muted">${p[2]}</p></div>`).join("");
+ result={score,stage,strong,strongest:strong.d,priority:priority.d,answers:[...answers]};
+ localStorage.setItem("arqfin_last_result",JSON.stringify(result));scrollTo(0,0);
+}
+function unlockReport(){
+ const e=document.getElementById("email").value.trim();
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(e)){document.getElementById("emailMsg").textContent="Please enter a valid business email.";return}
+ document.getElementById("emailMsg").textContent="Report unlocked.";
+ document.getElementById("unlockBox").classList.add("hidden");document.getElementById("fullReport").classList.remove("hidden");
+ document.getElementById("reportHeadline").textContent=`Executive diagnosis: ${result.priority} is the first place to focus.`;
+ document.getElementById("strongest").textContent=result.strongest;document.getElementById("priority").textContent=result.priority;document.getElementById("reportScore").textContent=`${result.score}/100 · ${result.stage}`;
+ saveLead({type:"Assessment unlocked",email:e,score:result.score,stage:result.stage});
+ scrollTo(0,document.getElementById("fullReport").offsetTop-80)
+}
+function requestBriefing(){
+ const name=document.getElementById("briefName").value.trim(),company=document.getElementById("briefCompany").value.trim(),note=document.getElementById("briefNote").value.trim(),email=document.getElementById("email").value.trim();
+ if(!name||!company){toast("Please add your name and company.");return}
+ saveLead({type:"Executive briefing request",name,company,email,note,score:result?.score||null});
+ toast("Request saved. In production this will route to your CRM.");
+}
+function saveLead(x){let a=JSON.parse(localStorage.getItem("arqfin_leads")||"[]");a.unshift({at:new Date().toISOString(),...x});localStorage.setItem("arqfin_leads",JSON.stringify(a))}
+function showAdmin(){document.getElementById("home").classList.add("hidden");document.getElementById("assessment").classList.add("hidden");document.getElementById("results").classList.add("hidden");document.getElementById("admin").classList.remove("hidden");renderAdmin();scrollTo(0,0)}
+function renderAdmin(){let a=JSON.parse(localStorage.getItem("arqfin_leads")||"[]");document.getElementById("adminStats").innerHTML=[["Leads",a.length],["Unlocked Reports",a.filter(x=>x.type==="Assessment unlocked").length],["Briefing Requests",a.filter(x=>x.type==="Executive briefing request").length]].map(x=>`<div class="card"><span class="muted">${x[0]}</span><div class="stat">${x[1]}</div></div>`).join("");document.getElementById("adminRows").innerHTML=a.length?a.slice(0,20).map(x=>`<div class="card"><strong>${x.type}</strong><div class="muted">${x.name||x.email||x.company||"Assessment activity"} · ${new Date(x.at).toLocaleString()}</div>${x.score?`<span class="tag">${x.score}/100</span>`:""}</div>`).join(""):"<p class='muted'>No local activity yet.</p>"}
+function clearAdmin(){localStorage.removeItem("arqfin_leads");renderAdmin();toast("Local demo data cleared.")}
+function showHome(){document.getElementById("assessment").classList.add("hidden");document.getElementById("results").classList.add("hidden");document.getElementById("admin").classList.add("hidden");document.getElementById("home").classList.remove("hidden");scrollTo(0,0)}
+function toast(t){const x=document.getElementById("toast");x.textContent=t;x.classList.remove("hidden");setTimeout(()=>x.classList.add("hidden"),2200)}
 </script>
 </body>
 </html>
